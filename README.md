@@ -73,3 +73,4 @@ The Firebase web config is in `src/lib/firebase.ts`. It is public by design, and
 ## Future expansion
 
 Add a folder under `src/app/` for each new section, then add it to `mainNav` and `sitemap.ts`. Reserved routes: `/services/[slug]`, `/case-studies`, `/products`, `/ai-tools`, `/careers`, `/insights`, `/portal`, `/book`. A client portal can use Firebase Authentication, which is also free.
+# naviraxai_next_gen
