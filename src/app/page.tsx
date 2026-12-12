@@ -71,8 +71,8 @@ export default function HomePage() {
                 <ButtonLink href="/platform" arrow>
                   Explore {platform.name}
                 </ButtonLink>
-                <ButtonLink href={`/contact?service=${platform.slug}`} variant="secondary">
-                  Request a Demo
+                <ButtonLink href="/platform#demo" variant="secondary">
+                  ▶ Watch the Demo
                 </ButtonLink>
               </div>
             </Reveal>

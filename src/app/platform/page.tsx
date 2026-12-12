@@ -3,6 +3,7 @@ import { CtaBand } from '@/components/layout/CtaBand';
 import { GridFloor } from "@/components/visuals/GridFloor";
 import { NeuralCanvas } from '@/components/visuals/NeuralCanvas';
 import { Tilt3D } from "@/components/visuals/Tilt3D";
+import { PlatformDemo } from '@/components/visuals/PlatformDemo';
 import { PlatformVisual } from '@/components/visuals/PlatformVisual';
 import { AgentNetwork } from '@/components/visuals/AgentNetwork';
 import { ExtensionVisual } from '@/components/visuals/ExtensionVisual';
@@ -51,8 +52,8 @@ export default function PlatformPage() {
               <ButtonLink href={demoHref} size="lg" arrow>
                 Request a Demo
               </ButtonLink>
-              <ButtonLink href="#modules" variant="secondary" size="lg">
-                Explore the Platform
+              <ButtonLink href="#demo" variant="secondary" size="lg">
+                ▶ Watch the Demo
               </ButtonLink>
             </div>
           </div>
@@ -61,6 +62,30 @@ export default function PlatformPage() {
               <PlatformVisual />
             </Tilt3D>
           </div>
+        </div>
+      </section>
+
+      {/* Demo */}
+      <section className="section section-alt demo-section" id="demo" aria-labelledby="demo-title">
+        <div className="container">
+          <SectionHeading
+            id="demo-title"
+            align="center"
+            eyebrow="Platform demo"
+            title={
+              <>
+                See {platform.name} <span className="text-gradient">in action</span>
+              </>
+            }
+            lead="Follow one process from a blank canvas to live operations: design, configure, build forms, deploy, run and operate."
+          />
+          <Reveal>
+            <PlatformDemo />
+          </Reveal>
+          <p className="demo-note">
+            Illustrative walkthrough using a sample Loan Origination process and fictional data.{' '}
+            <a href={demoHref} className="link-inline">Request a live demo</a> to see it on your own process.
+          </p>
         </div>
       </section>
 
