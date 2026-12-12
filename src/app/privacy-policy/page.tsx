@@ -22,12 +22,11 @@ const sections = [
   { id: 'cookies', title: 'Cookies and analytics' },
   { id: 'transfers', title: 'International transfers' },
   { id: 'changes', title: 'Changes to this policy' },
-  { id: 'contact', title: 'Contact' }
+  { id: 'contact', title: 'Contact & grievances' }
 ];
 
 export default function PrivacyPage() {
   const { legal, name, domain } = siteConfig;
-  const P = ({ children }: { children: React.ReactNode }) => <span className="placeholder">{children}</span>;
 
   return (
     <>
@@ -51,16 +50,11 @@ export default function PrivacyPage() {
           </nav>
 
           <article className="legal-body prose">
-            <p className="note-inline">
-              This is a template policy for the initial launch. Items shown in <P>[brackets]</P> must be completed, and
-              the full policy should be reviewed by a qualified legal adviser for your jurisdiction before relying on it.
-            </p>
-
             <h2 id="who-we-are">1. Who we are</h2>
             <p>
-              This website, {domain}, is operated by <P>{legal.entity}</P>, trading as {name} (&quot;{name}&quot;,
-              &quot;we&quot;, &quot;us&quot;). Company registration: <P>{legal.registration}</P>. Address:{' '}
-              {siteConfig.contact.address}.
+              This website, {domain}, is operated by {name} (&quot;{name}&quot;, &quot;we&quot;, &quot;us&quot;),
+              based in {siteConfig.contact.address}. {name} is responsible for the personal information collected
+              through this website.
             </p>
 
             <h2 id="information">2. Information we collect</h2>
@@ -104,16 +98,16 @@ export default function PrivacyPage() {
               We share data only with service providers that help us operate the website and handle inquiries, such as
               hosting and email delivery providers, under appropriate confidentiality and data-processing terms. We use
               Google Firebase (Google LLC) to store inquiries in Cloud Firestore and Google Analytics for consented
-              usage statistics, and Vercel Inc. to host this website. Other providers:{' '}
-              <P>[Any additional providers – to be added]</P>.
-              We may disclose information where required by law.
+              usage statistics, and Vercel Inc. to host this website. We may disclose information where required by
+              law or to protect our rights.
             </p>
 
             <h2 id="retention">6. Data retention</h2>
             <p>
               We keep inquiry data for as long as needed to handle your request and any resulting business
-              relationship, and then for no longer than <P>[retention period – to be added]</P> unless a longer period
-              is required by law.
+              relationship. Inquiries that do not lead to an engagement are deleted within 24 months of our last
+              contact, unless a longer period is required by law. You can ask us to delete your data sooner at any
+              time.
             </p>
 
             <h2 id="security">7. Security</h2>
@@ -140,18 +134,29 @@ export default function PrivacyPage() {
 
             <h2 id="transfers">10. International transfers</h2>
             <p>
-              Our service providers may process data in other countries. Where this happens, we rely on appropriate
-              safeguards required by applicable law. <P>[Details to be confirmed]</P>
+              Our service providers (Google and Vercel) may store or process data on servers outside India, including
+              in the United States and the European Union. These providers apply contractual and technical safeguards
+              to protect the data, and transfers are made in accordance with applicable Indian law.
             </p>
 
             <h2 id="changes">11. Changes to this policy</h2>
             <p>We may update this policy as our services develop. The &quot;last updated&quot; date above shows when it last changed.</p>
 
-            <h2 id="contact">12. Contact</h2>
+            <h2 id="contact">12. Contact and grievance officer</h2>
             <p>
-              For privacy questions or requests, contact{' '}
-              <a href={`mailto:${legal.privacyEmail}`}>{legal.privacyEmail}</a>, or use our{' '}
-              <Link href="/contact">contact form</Link>.
+              For privacy questions, requests or complaints, please contact our Grievance Officer. We will acknowledge
+              your request promptly and aim to resolve it within 30 days.
+            </p>
+            <ul>
+              <li><strong>Name:</strong> {siteConfig.founder.name}, {siteConfig.founder.role}</li>
+              <li>
+                <strong>Email:</strong> <a href={`mailto:${legal.privacyEmail}`}>{legal.privacyEmail}</a>
+              </li>
+              <li><strong>Location:</strong> {siteConfig.contact.address}</li>
+            </ul>
+            <p>
+              You can also reach us through our <Link href="/contact">contact form</Link>. If you are not satisfied
+              with our response, you may contact the Data Protection Board of India once it is operational.
             </p>
           </article>
         </div>

@@ -7,10 +7,7 @@ import { Icon, type IconName } from '@/components/ui/Icon';
 import { CookieSettingsButton } from './AnalyticsProvider';
 
 const socialDefs: { key: keyof typeof siteConfig.social; label: string; icon: IconName }[] = [
-  { key: 'linkedin', label: 'LinkedIn', icon: 'linkedin' },
-  { key: 'x', label: 'X', icon: 'x' },
-  { key: 'github', label: 'GitHub', icon: 'github' },
-  { key: 'youtube', label: 'YouTube', icon: 'youtube' }
+  { key: 'linkedin', label: 'LinkedIn', icon: 'linkedin' }
 ];
 
 export function Footer() {

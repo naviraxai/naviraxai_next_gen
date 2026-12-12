@@ -60,10 +60,8 @@ const orgJsonLd = {
   telephone: siteConfig.contact.phone || undefined,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Cloud 9 Apartment, Vaishali Sector 1',
-    addressLocality: 'Ghaziabad',
+    addressLocality: 'Vaishali, Ghaziabad',
     addressRegion: 'Uttar Pradesh',
-    postalCode: '201010',
     addressCountry: 'IN'
   },
   founder: { '@type': 'Person', name: siteConfig.founder.name, jobTitle: siteConfig.founder.role, image: `${siteConfig.url}${siteConfig.founder.photo}`, sameAs: [siteConfig.founder.linkedin] },

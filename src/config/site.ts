@@ -33,7 +33,7 @@ export const siteConfig = {
     /** Display format; tel: links strip spaces automatically. */
     phone: '+91 76761 18652' as string,
     phonePlaceholder: '[Business phone – to be added]',
-    address: 'Cloud 9 Apartment, Vaishali Sector 1, Ghaziabad, Uttar Pradesh 201010, India' as string,
+    address: 'Vaishali, Ghaziabad, Uttar Pradesh, India' as string,
     addressPlaceholder: '[Registered business address – to be added]',
     responseTime: 'We aim to respond to business inquiries within two business days.'
   },
@@ -47,8 +47,6 @@ export const siteConfig = {
   },
 
   legal: {
-    entity: '[Legal entity name – to be added]',
-    registration: '[Company registration number – to be added]',
     jurisdiction: 'India',
     privacyEmail: 'rajabhishek547@gmail.com',
     privacyLastUpdated: 'December 2026'
@@ -56,10 +54,7 @@ export const siteConfig = {
 
   social: {
     /** Founder profile until a Navirax AI company page exists. */
-    linkedin: 'https://www.linkedin.com/in/abhishek-raj-7787aa134/' as string,
-    x: '' as string,
-    github: '' as string,
-    youtube: '' as string
+    linkedin: 'https://www.linkedin.com/in/abhishek-raj-7787aa134/' as string
   }
 } as const;
 

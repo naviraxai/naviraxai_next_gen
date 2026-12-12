@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { PageHero } from '@/components/layout/PageHero';
+import { IndustryRequest } from '@/components/forms/IndustryRequest';
 import { PlatformCallout } from '@/components/sections/PlatformCallout';
 import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
@@ -49,12 +50,8 @@ export default function IndustriesPage() {
               </Reveal>
             ))}
           </ul>
-          <Reveal className="note-box">
-            <Icon name="spark" size={20} />
-            <p>
-              Don&apos;t see your industry? The same AI, automation and engineering capabilities apply across many
-              sectors. Tell us about your challenge and we will tell you honestly whether we can help.
-            </p>
+          <Reveal className="ir-wrap">
+            <IndustryRequest />
           </Reveal>
         </div>
       </section>
