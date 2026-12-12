@@ -23,10 +23,17 @@ const items: Item[] = [
 ];
 
 function Counter({ to, run }: { to: number; run: boolean }) {
-  const [n, setN] = useState(0);
+  // Server HTML carries the real value (for search engines, previews, no-JS);
+  // the count-up animation only happens in the browser.
+  const [n, setN] = useState(to);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (!run) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setN(to);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setN(0);
+    setReady(true);
+  }, [to]);
+  useEffect(() => {
+    if (!run || !ready) return;
     let raf = 0;
     const start = performance.now();
     const tick = (t: number) => {
@@ -36,7 +43,7 @@ function Counter({ to, run }: { to: number; run: boolean }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [run, to]);
+  }, [run, ready, to]);
   return <>{n}</>;
 }
 

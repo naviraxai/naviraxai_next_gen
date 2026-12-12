@@ -5,12 +5,12 @@ export const commitments: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'code',
     title: 'You own what we build',
-    text: 'For every custom project, the source code, designs and intellectual property belong to you. No lock-in and no hidden licences.'
+    text: 'On custom projects, ownership of the source code, designs and intellectual property passes to you, as set out in your agreement. No lock-in and no hidden licences.'
   },
   {
     icon: 'lock',
     title: 'Your data stays yours',
-    text: 'Your data is used only for your project. It is protected by design and never shared, sold or reused.'
+    text: 'Your data is used only for your project and is never sold. It is shared only with the hosting and service providers your solution needs, under confidentiality terms.'
   },
   {
     icon: 'eye',
