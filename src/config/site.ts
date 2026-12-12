@@ -6,7 +6,8 @@
 export const siteConfig = {
   name: 'Navirax AI',
   domain: 'naviraxai.com',
-  url: 'https://naviraxai.com',
+  /** Primary URL. Vercel redirects naviraxai.com → www.naviraxai.com (Settings → Domains). */
+  url: 'https://www.naviraxai.com',
   tagline: 'Innovating Intelligence. Engineering the Future.',
   title: 'Navirax AI | Artificial Intelligence & Technology Solutions',
   description:

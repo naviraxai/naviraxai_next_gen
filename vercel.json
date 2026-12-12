@@ -18,8 +18,5 @@
       "source": "/img/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
-  ],
-  "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.naviraxai.com" }], "destination": "https://naviraxai.com/:path*", "permanent": true }
   ]
 }

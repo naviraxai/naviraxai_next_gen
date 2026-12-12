@@ -46,7 +46,7 @@ firestore.rules           Leads: create-only with field validation; no public re
 
 1. Go to vercel.com → **Add New → Project** → import `naviraxai/naviraxai_next_gen`. The framework (Next.js) and `vercel.json` are detected automatically. No environment variables are required.
 2. Click **Deploy**. Every push to `main` redeploys.
-3. In **Settings → Domains**, add `naviraxai.com` and `www.naviraxai.com`. In GoDaddy DNS, add exactly the A and CNAME records that Vercel shows. `www` redirects to the apex domain.
+3. In **Settings → Domains**, add `naviraxai.com` and `www.naviraxai.com`. In GoDaddy DNS, add exactly the A and CNAME records that Vercel shows. Vercel redirects `naviraxai.com` to `www.naviraxai.com` (primary). Do not add a redirect in `vercel.json`; it would conflict and loop.
 
 ## Firebase setup (leads + analytics)
 
