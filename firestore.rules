@@ -1,41 +1,39 @@
 rules_version = '2';
 
 // Website leads are write-only from the public site.
-// Nobody can read, update or delete through the client SDK; view leads in the
-// Firebase console (Firestore → leads) or via the Admin SDK.
+// Nobody can read, update or delete leads from the browser.
+// View leads in the Firebase console: Firestore Database > leads.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function str(v, min, max) {
-      return v is string && v.size() >= min && v.size() <= max;
+    function isStr(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+
+    function optStr(d, key, maxLen) {
+      return isStr(d.get(key, ''), 0, maxLen);
     }
 
     function validLead(d) {
-      return d.keys().hasOnly([
-          'name', 'email', 'company', 'phone', 'service', 'serviceLabel', 'message',
-          'consent', 'status', 'source', 'landingPage', 'referrer',
-          'utmSource', 'utmMedium', 'utmCampaign', 'userAgent', 'createdAt'
-        ])
+      return d.keys().hasOnly(['name', 'email', 'company', 'phone', 'service', 'serviceLabel', 'message', 'consent', 'status', 'source', 'landingPage', 'referrer', 'utmSource', 'utmMedium', 'utmCampaign', 'userAgent', 'createdAt'])
         && d.keys().hasAll(['name', 'email', 'company', 'service', 'message', 'consent', 'createdAt'])
-        && str(d.name, 2, 100)
-        && str(d.email, 5, 160) && d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
-        && str(d.company, 2, 140)
-        && (!('phone' in d) || str(d.phone, 0, 20))
-        && d.service in [
-          'ai-agentic-ai', 'custom-software', 'process-automation', 'cloud-devops',
-          'data-analytics', 'digital-transformation', 'partnership', 'other'
-        ]
-        && (!('serviceLabel' in d) || str(d.serviceLabel, 0, 120))
-        && str(d.message, 20, 4000)
+        && isStr(d.name, 2, 100)
+        && isStr(d.email, 5, 160)
+        && d.email.matches('^[^ @]+@[^ @]+[.][^ @]+$')
+        && isStr(d.company, 2, 140)
+        && optStr(d, 'phone', 20)
+        && d['service'] in ['ai-agentic-ai', 'custom-software', 'process-automation', 'cloud-devops', 'data-analytics', 'digital-transformation', 'partnership', 'other']
+        && optStr(d, 'serviceLabel', 120)
+        && isStr(d.message, 20, 4000)
         && d.consent == true
-        && (!('status' in d) || d.status == 'new')
-        && (!('source' in d) || str(d.source, 0, 60))
-        && (!('landingPage' in d) || str(d.landingPage, 0, 200))
-        && (!('referrer' in d) || str(d.referrer, 0, 200))
-        && (!('utmSource' in d) || str(d.utmSource, 0, 200))
-        && (!('utmMedium' in d) || str(d.utmMedium, 0, 200))
-        && (!('utmCampaign' in d) || str(d.utmCampaign, 0, 200))
-        && (!('userAgent' in d) || str(d.userAgent, 0, 300))
+        && d.get('status', 'new') == 'new'
+        && optStr(d, 'source', 60)
+        && optStr(d, 'landingPage', 200)
+        && optStr(d, 'referrer', 200)
+        && optStr(d, 'utmSource', 200)
+        && optStr(d, 'utmMedium', 200)
+        && optStr(d, 'utmCampaign', 200)
+        && optStr(d, 'userAgent', 300)
         && d.createdAt == request.time;
     }
 
