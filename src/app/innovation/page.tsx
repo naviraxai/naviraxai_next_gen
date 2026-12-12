@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { PageHero } from '@/components/layout/PageHero';
+import { PlatformCallout } from '@/components/sections/PlatformCallout';
 import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -16,9 +17,9 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const roadmap = [
-  { phase: 'Now', title: 'Launch & partnerships', text: 'Opening conversations with businesses, startups and technology partners.' },
-  { phase: 'Next', title: 'Solution accelerators', text: 'Reusable building blocks for document AI, agents and analytics.' },
-  { phase: 'Later', title: 'Products & AI tools', text: 'Focused SaaS products and AI tools built from repeatable needs.' }
+  { phase: 'Now', title: 'Navirax Flow early access', text: 'Opening the platform to launch partners, alongside our services practice.' },
+  { phase: 'Next', title: 'Agent Studio & templates', text: 'Ready-made AI agents and process templates for common business needs.' },
+  { phase: 'Later', title: 'Marketplace & AI tools', text: 'A library of agents, connectors and focused AI tools built from repeatable needs.' }
 ];
 
 export default function InnovationPage() {
@@ -102,6 +103,8 @@ export default function InnovationPage() {
           </ul>
         </div>
       </section>
+
+      <PlatformCallout alt title="Innovation you can use today" />
 
       <CtaBand title="Have an idea for an AI product or tool?" text="We are interested in early partnerships and co-development opportunities." />
     </>

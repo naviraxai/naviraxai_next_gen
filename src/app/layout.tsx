@@ -66,7 +66,7 @@ const orgJsonLd = {
     postalCode: '201010',
     addressCountry: 'IN'
   },
-  founder: { '@type': 'Person', name: siteConfig.founder.name, sameAs: [siteConfig.founder.linkedin] },
+  founder: { '@type': 'Person', name: siteConfig.founder.name, jobTitle: siteConfig.founder.role, image: `${siteConfig.url}${siteConfig.founder.photo}`, sameAs: [siteConfig.founder.linkedin] },
   sameAs: Object.values(siteConfig.social).filter(Boolean)
 };
 

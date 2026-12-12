@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { PageHero } from '@/components/layout/PageHero';
+import { PlatformCallout } from '@/components/sections/PlatformCallout';
 import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
@@ -57,6 +58,12 @@ export default function IndustriesPage() {
           </Reveal>
         </div>
       </section>
+
+      <PlatformCallout
+        alt
+        title="One platform, configured for your industry"
+        text="Navirax Flow is industry-neutral. Processes, rules, documents and agents are configured for your sector, so you get a tailored solution on a proven foundation."
+      />
 
       <CtaBand title="Exploring AI for your industry?" />
     </>

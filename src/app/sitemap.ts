@@ -4,6 +4,7 @@ import { siteConfig } from '@/config/site';
 
 const routes = [
   { path: '', priority: 1 },
+  { path: '/platform', priority: 0.95 },
   { path: '/about', priority: 0.8 },
   { path: '/services', priority: 0.9 },
   { path: '/industries', priority: 0.8 },

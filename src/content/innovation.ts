@@ -16,7 +16,7 @@ export const innovationAreas: InnovationArea[] = [
   {
     icon: 'box',
     title: 'SaaS Products',
-    text: 'Turning repeatable solutions into focused software products that teams can adopt quickly.',
+    text: 'Turning repeatable solutions into products. Our first, Navirax Flow, is a low-code platform for process automation and AI agents.',
     points: ['Multi-tenant architecture', 'Usage-based design', 'Secure by default']
   },
   {

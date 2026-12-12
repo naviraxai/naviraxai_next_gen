@@ -1,7 +1,9 @@
 import { services } from '@/content/services';
+import { platform } from '@/content/platform';
 
-/** Shared between the client form and the API route so both validate identically. */
+/** Shared between the client form and Firestore rules (keep slugs lowercase-hyphenated). */
 export const serviceOptions = [
+  { value: platform.slug, label: `${platform.name} – platform demo / early access` },
   ...services.map((s) => ({ value: s.slug, label: s.name })),
   { value: 'partnership', label: 'Partnership or collaboration' },
   { value: 'other', label: 'Other / not sure yet' }

@@ -59,7 +59,11 @@ export async function submitLead(p: ContactPayload) {
 
   const { getFirestore, collection, addDoc, serverTimestamp } = await import('firebase/firestore');
   const db = getFirestore(app);
-  await addDoc(collection(db, 'leads'), {
+  // Firestore waits indefinitely while offline; fail visibly instead of hanging on "Sending…".
+  const timeout = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new LeadError('The connection timed out. Please check your network and try again.')), 15000)
+  );
+  await Promise.race([timeout, addDoc(collection(db, 'leads'), {
     name: p.name,
     email: p.email,
     company: p.company,
@@ -73,5 +77,5 @@ export async function submitLead(p: ContactPayload) {
     ...attribution(),
     userAgent: navigator.userAgent.slice(0, 300),
     createdAt: serverTimestamp()
-  });
+  })]);
 }

@@ -2,10 +2,11 @@ import type { NavItem } from '@/types';
 
 export const mainNav: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'Platform', href: '/platform' },
   { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
-  { label: 'Innovation', href: '/innovation' }
+  { label: 'Innovation', href: '/innovation' },
+  { label: 'About', href: '/about' }
 ];
 
 export const legalNav: NavItem[] = [

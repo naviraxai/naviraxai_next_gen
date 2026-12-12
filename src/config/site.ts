@@ -40,7 +40,8 @@ export const siteConfig = {
 
   founder: {
     name: 'Abhishek Raj',
-    role: 'Founder',
+    role: 'Founder, Director & CTO',
+    bio: 'Abhishek Raj is the founder of Navirax AI and serves as its Director and Chief Technology Officer. He works directly with every client, from understanding the problem to designing, building and supporting the solution.',
     photo: '/img/founder-abhishek-raj.jpg',
     linkedin: 'https://www.linkedin.com/in/abhishek-raj-7787aa134/'
   },

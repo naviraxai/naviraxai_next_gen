@@ -22,7 +22,7 @@ service cloud.firestore {
         && d.email.matches('^[^ @]+@[^ @]+[.][^ @]+$')
         && isStr(d.company, 2, 140)
         && optStr(d, 'phone', 20)
-        && d['service'] in ['ai-agentic-ai', 'custom-software', 'process-automation', 'cloud-devops', 'data-analytics', 'digital-transformation', 'partnership', 'other']
+        && d['service'] in ['navirax-flow', 'ai-agentic-ai', 'custom-software', 'process-automation', 'cloud-devops', 'data-analytics', 'digital-transformation', 'partnership', 'other']
         && optStr(d, 'serviceLabel', 120)
         && isStr(d.message, 20, 4000)
         && d.consent == true

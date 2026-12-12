@@ -31,6 +31,7 @@ await expect('valid lead is saved', true, () => addDoc(leads, valid()));
 await expect('lead without optional fields is saved', true, () => addDoc(leads, {
   name: 'Min', email: 'a@b.co', company: 'Co', service: 'other', message: 'x'.repeat(20), consent: true, createdAt: serverTimestamp()
 }));
+await expect('platform demo lead is saved', true, () => addDoc(leads, { ...valid(), service: 'navirax-flow' }));
 await expect('no consent is rejected', false, () => addDoc(leads, { ...valid(), consent: false }));
 await expect('bad email is rejected', false, () => addDoc(leads, { ...valid(), email: 'not-an-email' }));
 await expect('short message is rejected', false, () => addDoc(leads, { ...valid(), message: 'hi' }));

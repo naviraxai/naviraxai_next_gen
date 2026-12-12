@@ -74,6 +74,12 @@ export function ContactForm() {
     track('form_start', { form: 'contact' });
   };
 
+  // Clear a field's error as soon as the user edits it.
+  const onFieldInput = (e: React.FormEvent<HTMLFormElement>) => {
+    const name = (e.target as HTMLInputElement).name as keyof ContactErrors;
+    if (name && errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+  };
+
   if (status === 'success') {
     return (
       <div className="form-success" role="status" aria-live="polite">
@@ -101,7 +107,7 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <form className="contact-form" onSubmit={onSubmit} onFocus={onFirstFocus} noValidate aria-busy={status === 'submitting'}>
+    <form className="contact-form" onSubmit={onSubmit} onFocus={onFirstFocus} onInput={onFieldInput} noValidate aria-busy={status === 'submitting'}>
       <div className="form-grid">
         <div className="field">
           <label htmlFor="name">

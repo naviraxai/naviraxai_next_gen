@@ -135,7 +135,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="founder-title">
+      <section className="section section-alt" aria-labelledby="founder-title">
         <div className="container founder">
           <Reveal className="founder-photo">
             <Image
@@ -148,19 +148,21 @@ export default function AboutPage() {
             <span className="founder-frame" aria-hidden="true" />
           </Reveal>
           <Reveal className="founder-copy" delay={120}>
-            <p className="eyebrow">Leadership</p>
+            <p className="eyebrow">Meet the founder</p>
             <h2 id="founder-title">{founder.name}</h2>
             <p className="founder-role">
               {founder.role}, {siteConfig.name}
             </p>
-            <blockquote>
-              &ldquo;I started Navirax AI to help organizations put artificial intelligence to work in ways that are
-              practical, responsible and built to last. Every business deserves technology that genuinely moves it
-              forward.&rdquo;
-            </blockquote>
+            <p className="founder-bio">{founder.bio}</p>
+            <h3 className="mini-title">How Abhishek works with you</h3>
+            <ul className="founder-remit">
+              <li><Icon name="eye" size={18} />Listens first and takes time to understand your business</li>
+              <li><Icon name="users" size={18} />Designs the solution together with you, not for you</li>
+              <li><Icon name="shield" size={18} />Stays accountable from kickoff to long-term support</li>
+            </ul>
             <div className="founder-actions">
               <ButtonLink href="/contact" arrow>
-                Talk to {founder.name.split(' ')[0]}
+                Start a conversation
               </ButtonLink>
               <a className="btn btn-secondary" href={founder.linkedin} target="_blank" rel="noopener noreferrer">
                 <Icon name="linkedin" size={18} />

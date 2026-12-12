@@ -26,7 +26,8 @@ export function Reveal({ as: Tag = 'div', className = '', delay = 0, children, s
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
+          // Reveal when visible, or when the user has already jumped past it (anchor links, End key).
+          if (e.isIntersecting || e.boundingClientRect.top < 0) {
             e.target.classList.add('is-visible');
             io.unobserve(e.target);
           }

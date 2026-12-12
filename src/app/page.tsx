@@ -1,5 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import { Tilt3D } from "@/components/visuals/Tilt3D";
+import { PlatformVisual } from '@/components/visuals/PlatformVisual';
+import { platform } from '@/content/platform';
+import { siteConfig } from '@/config/site';
 import { CtaBand } from '@/components/layout/CtaBand';
+import { Commitments } from "@/components/sections/Commitments";
+import { Highlights } from "@/components/sections/Highlights";
 import { HomeHero } from '@/components/sections/HomeHero';
 import { IndustryChips } from '@/components/sections/IndustryChips';
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
@@ -10,7 +17,6 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Marquee } from '@/components/visuals/Marquee';
-import { principles } from '@/content/innovation';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({ path: '/' });
@@ -32,11 +38,53 @@ const capabilities = [
 ];
 
 export default function HomePage() {
+  const { founder } = siteConfig;
   return (
     <>
       <HomeHero />
 
       <Marquee items={capabilities} />
+
+      {/* Flagship platform */}
+      <section className="section" aria-labelledby="flagship-title">
+        <div className="container flagship">
+          <div>
+            <SectionHeading
+              id="flagship-title"
+              eyebrow="Our flagship platform"
+              title={
+                <>
+                  Meet <span className="text-gradient">{platform.name}</span>
+                </>
+              }
+              lead={`${platform.tagline} A low-code platform that brings visual process design, AI, rules and integrations together, for any business and any process.`}
+            />
+            <Reveal delay={100}>
+              <ul className="check-list">
+                <li><Icon name="check" size={18} />Visual BPMN process studio</li>
+                <li><Icon name="check" size={18} />Workflow engine for long-running processes</li>
+                <li><Icon name="check" size={18} />Rules, decision tables and document AI</li>
+                <li><Icon name="check" size={18} />Integrations, operations console and audit trail</li>
+              </ul>
+              <div className="flagship-actions">
+                <ButtonLink href="/platform" arrow>
+                  Explore {platform.name}
+                </ButtonLink>
+                <ButtonLink href={`/contact?service=${platform.slug}`} variant="secondary">
+                  Request a Demo
+                </ButtonLink>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal delay={150}>
+            <Tilt3D className="tilt-wrap" max={6}>
+              <PlatformVisual compact />
+            </Tilt3D>
+          </Reveal>
+        </div>
+      </section>
+
+      <Highlights />
 
       {/* Introduction */}
       <section className="section" id="intro" aria-labelledby="intro-title">
@@ -86,31 +134,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Principles */}
-      <section className="section" aria-labelledby="why-title">
-        <div className="container">
-          <SectionHeading
-            id="why-title"
-            align="center"
-            eyebrow="How we work"
-            title="Principles that guide every engagement"
-            lead="As a new company, we are defining our standards from day one, and holding ourselves to them."
-          />
-          <ul className="grid grid-3" role="list">
-            {principles.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 80}>
-                <SpotlightCard as="div" className="card-center">
-                  <span className="card-icon">
-                    <Icon name={p.icon} />
-                  </span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </SpotlightCard>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Commitments />
 
       {/* Process */}
       <section className="section section-alt" aria-labelledby="process-title">
@@ -140,6 +164,33 @@ export default function HomePage() {
             <ButtonLink href="/industries" variant="ghost" arrow>
               Explore industries
             </ButtonLink>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Who you'll work with */}
+      <section className="section section-alt" aria-labelledby="leader-title">
+        <div className="container">
+          <Reveal className="leader-strip">
+            <Image src={founder.photo} alt={`${founder.name}, ${founder.role}, Navirax AI`} width={96} height={96} />
+            <div>
+              <p className="eyebrow">Who you&apos;ll work with</p>
+              <h3 id="leader-title">{founder.name}</h3>
+              <p className="founder-role">{founder.role}</p>
+              <p>
+                At Navirax AI you work directly with the person who designs your solution. Abhishek listens first,
+                shapes the approach together with you, and stays accountable from the first conversation to long after
+                launch.
+              </p>
+            </div>
+            <div className="leader-actions">
+              <ButtonLink href="/contact" arrow>
+                Start a conversation
+              </ButtonLink>
+              <ButtonLink href="/about" variant="ghost" arrow>
+                About Navirax AI
+              </ButtonLink>
+            </div>
           </Reveal>
         </div>
       </section>

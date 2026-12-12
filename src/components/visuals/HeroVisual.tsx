@@ -1,4 +1,6 @@
-import { NMark } from './NMark';
+import { NMark } from "./NMark";
+import { Globe3D } from "./Globe3D";
+import { Tilt3D } from "./Tilt3D";
 import { Icon, type IconName } from '@/components/ui/Icon';
 
 const orbit: { icon: IconName; label: string }[] = [
@@ -16,7 +18,8 @@ const steps = ['Ingest document', 'Extract fields', 'Validate with AI', 'Route f
  *  plus an illustrative agent-workflow panel. Pure SVG/CSS – no runtime JS. */
 export function HeroVisual() {
   return (
-    <div className="hero-visual" aria-hidden="true">
+    <Tilt3D className="hero-visual" ariaHidden>
+      <Globe3D />
       <div className="orbit-system">
         <svg className="orbit-rings" viewBox="0 0 400 400">
           <circle cx="200" cy="200" r="190" className="ring ring-1" />
@@ -68,6 +71,6 @@ export function HeroVisual() {
           <span className="caret" />
         </code>
       </div>
-    </div>
+    </Tilt3D>
   );
 }

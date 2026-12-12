@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { PageHero } from '@/components/layout/PageHero';
+import { Commitments } from '@/components/sections/Commitments';
+import { PlatformCallout } from '@/components/sections/PlatformCallout';
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -78,7 +80,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-labelledby="process-title">
+      <PlatformCallout alt />
+
+      <section className="section" aria-labelledby="process-title">
         <div className="container">
           <SectionHeading
             id="process-title"
@@ -89,6 +93,8 @@ export default function ServicesPage() {
           <ProcessTimeline />
         </div>
       </section>
+
+      <Commitments alt />
 
       <CtaBand title="Not sure which service fits? Let's talk it through." />
     </>

@@ -1,5 +1,6 @@
 import { ButtonLink } from '@/components/ui/Button';
 import { HeroVisual } from '@/components/visuals/HeroVisual';
+import { GridFloor } from "@/components/visuals/GridFloor";
 import { NeuralCanvas } from '@/components/visuals/NeuralCanvas';
 import { RotatingWords } from '@/components/visuals/RotatingWords';
 import { siteConfig } from '@/config/site';
@@ -10,6 +11,7 @@ export function HomeHero() {
       <NeuralCanvas />
       <div className="hero-grid-bg" aria-hidden="true" />
       <div className="hero-aurora" aria-hidden="true" />
+      <GridFloor />
 
       <div className="container hero-inner">
         <div className="hero-copy">

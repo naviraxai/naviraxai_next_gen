@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { GridFloor } from "@/components/visuals/GridFloor";
 import { NeuralCanvas } from '@/components/visuals/NeuralCanvas';
 
 interface Props {
@@ -14,6 +15,7 @@ export function PageHero({ eyebrow, title, lead, children }: Props) {
     <section className="page-hero" aria-labelledby="page-title">
       <NeuralCanvas density={0.55} />
       <div className="hero-grid-bg" aria-hidden="true" />
+      <GridFloor />
       <div className="container page-hero-inner">
         <p className="eyebrow anim-in">{eyebrow}</p>
         <h1 id="page-title" className="anim-in" style={{ animationDelay: '80ms' }}>
