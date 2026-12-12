@@ -1,96 +1,92 @@
 import type { Service } from '@/types';
 
+/**
+ * Navirax AI service pillars.
+ * Slugs are kept stable because the contact form and Firestore rules use them.
+ */
 export const services: Service[] = [
   {
     slug: 'ai-agentic-ai',
     icon: 'brain',
-    name: 'Artificial Intelligence & Agentic AI',
-    short: 'AI-powered solutions, intelligent agents and enterprise LLM integration.',
+    name: 'AI & Intelligent Automation',
+    tagline: 'Make business operations intelligent.',
+    short: 'Generative and agentic AI, assistants, document AI, knowledge systems and AI-powered automation.',
     description:
-      'We intend to help organizations apply modern AI where it creates measurable value: assistants that support teams, agents that complete multi-step tasks, and generative applications connected securely to business data.',
+      'We design and build AI that does real work inside your business: agents and assistants that support teams and customers, document AI that reads and validates paperwork, knowledge systems that answer from your own data, and automation that removes repetitive steps end to end.',
     capabilities: [
-      'AI-powered business solutions',
-      'AI agents and intelligent assistants',
-      'LLM integration and enterprise AI',
-      'Generative AI applications'
+      'Generative AI and agentic AI solutions',
+      'AI business assistants and chatbots',
+      'Intelligent document processing and OCR',
+      'RAG-based enterprise knowledge systems',
+      'AI-powered workflow automation',
+      'AI integration with OpenAI, Gemini and AWS Bedrock',
+      'Data pipelines, analytics and dashboards for AI',
+      'AI application development and deployment'
     ],
-    outcomes: ['Faster knowledge work', 'Always-available assistance', 'Secure use of company data']
+    idealFor: ['Insurance & BFSI', 'Healthcare', 'Logistics', 'SMEs & enterprises'],
+    outcomes: ['Less manual work', 'Faster processing', 'Decisions backed by data']
   },
   {
     slug: 'custom-software',
     icon: 'code',
-    name: 'Custom Software Development',
-    short: 'Web, mobile and enterprise software, APIs and integrations.',
+    name: 'Enterprise Software & Digital Transformation',
+    tagline: 'Build scalable software that transforms businesses.',
+    short: 'Web and mobile applications, portals, CRM/ERP, integrations and legacy modernization.',
     description:
-      'Our planned engineering practice covers the full product lifecycle: discovery, architecture, build and long-term maintenance of software that fits how your business actually operates.',
+      'We engineer the systems your business runs on: custom web and mobile applications, portals and management systems, integrations that connect your tools, and a step-by-step path from legacy platforms and paper processes to modern, connected operations.',
     capabilities: [
-      'Web application development',
+      'Custom web application development',
       'Mobile application development',
-      'Enterprise software',
-      'API development and integrations'
+      'Enterprise portals, CRM and ERP systems',
+      'Workflow, ticketing and management systems',
+      'API development and third-party integrations',
+      'Legacy application modernization',
+      'Enterprise application architecture',
+      'Digital transformation consulting'
     ],
-    outcomes: ['Software shaped to your process', 'Connected systems', 'Maintainable codebases']
-  },
-  {
-    slug: 'process-automation',
-    icon: 'workflow',
-    name: 'Business Process Automation',
-    short: 'Document processing, OCR, workflow and quality control automation.',
-    description:
-      'We plan to automate repetitive, document-heavy and rule-driven work, so teams spend less time on manual handling and more time on decisions that need human judgment.',
-    capabilities: [
-      'Intelligent document processing',
-      'OCR and data extraction',
-      'Workflow automation',
-      'Quality control automation'
-    ],
-    outcomes: ['Less manual data entry', 'Fewer processing errors', 'Shorter turnaround times']
+    idealFor: ['Startups & SMEs', 'Insurance companies', 'Financial institutions', 'Established businesses'],
+    outcomes: ['Modern business applications', 'Digitized operations', 'Connected systems']
   },
   {
     slug: 'cloud-devops',
     icon: 'cloud',
-    name: 'Cloud & DevOps',
-    short: 'Cloud architecture, AWS solutions, CI/CD and scalable deployment.',
+    name: 'Cloud, DevOps & Managed Technology',
+    tagline: 'Make business technology secure, scalable and reliable.',
+    short: 'AWS architecture, cloud migration, CI/CD, containers, monitoring and ongoing support.',
     description:
-      'We aim to design reliable, secure and cost-aware cloud foundations, with automated delivery pipelines that let software ship safely and scale predictably.',
+      'We design, deploy and run the infrastructure behind your applications: secure cloud foundations, automated delivery pipelines, containerized workloads and monitoring, with ongoing maintenance so your technology keeps performing as you grow.',
     capabilities: [
-      'Cloud infrastructure and architecture',
-      'AWS solutions',
-      'CI/CD automation',
-      'Application deployment and scalability'
+      'AWS cloud architecture and deployment',
+      'Cloud migration and modernization',
+      'CI/CD pipeline implementation',
+      'Docker and containerization',
+      'Infrastructure automation',
+      'Application monitoring and maintenance',
+      'Database architecture and optimization',
+      'Security implementation and technical assessments'
     ],
-    outcomes: ['Repeatable releases', 'Scalable infrastructure', 'Visibility into cloud cost']
-  },
-  {
-    slug: 'data-analytics',
-    icon: 'chart',
-    name: 'Data & Analytics',
-    short: 'Data engineering, BI, dashboards and decision support.',
-    description:
-      'We intend to turn scattered operational data into trustworthy pipelines, clear dashboards and insight that supports better, faster decisions.',
-    capabilities: [
-      'Data engineering',
-      'Business intelligence',
-      'Analytics dashboards',
-      'Data-driven decision support'
-    ],
-    outcomes: ['One trusted source of data', 'Self-serve reporting', 'Decisions backed by evidence']
-  },
-  {
-    slug: 'digital-transformation',
-    icon: 'layers',
-    name: 'Digital Transformation',
-    short: 'Legacy modernization, enterprise applications and technology consulting.',
-    description:
-      'We plan to guide organizations from ageing systems and paper-based processes to modern, connected platforms, with a pragmatic step-by-step roadmap rather than a disruptive rewrite.',
-    capabilities: [
-      'Legacy system modernization',
-      'Enterprise application development',
-      'Technology consulting',
-      'Business process digitization'
-    ],
-    outcomes: ['Lower technical debt', 'Digitized operations', 'A clear technology roadmap']
+    idealFor: ['Startups', 'Growing companies', 'Enterprises'],
+    outcomes: ['Reliable infrastructure', 'Less operational complexity', 'Ongoing technology support']
   }
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
+
+/** How the three pillars combine into one solution (Home + Services). */
+export const integratedExample = {
+  title: 'Example: automating document-heavy operations',
+  steps: [
+    { pillar: 'AI', text: 'AI reads incoming documents, extracts the data and flags anything unusual.' },
+    { pillar: 'Software', text: 'An enterprise application routes each case through your workflow and approvals.' },
+    { pillar: 'Cloud', text: 'Secure, monitored cloud infrastructure hosts it all and scales with demand.' }
+  ]
+};
+
+/** Technology we work with (Services page). */
+export const techStack: { group: string; items: string[] }[] = [
+  { group: 'AI & Data', items: ['OpenAI', 'Google Gemini', 'AWS Bedrock', 'RAG & vector search', 'OCR'] },
+  { group: 'Frontend & Mobile', items: ['React', 'Next.js', 'TypeScript', 'React Native'] },
+  { group: 'Backend & APIs', items: ['Node.js', 'NestJS', 'REST APIs', 'BPMN workflow engines', 'Queues & workers'] },
+  { group: 'Databases', items: ['MongoDB', 'SQL Server', 'Redis'] },
+  { group: 'Cloud & DevOps', items: ['AWS', 'Docker', 'CI/CD pipelines', 'Infrastructure as code', 'Monitoring'] }
+];

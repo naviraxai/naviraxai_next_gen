@@ -16,7 +16,7 @@ interface Item {
 
 // Facts about the offering only, derived from the site content.
 const items: Item[] = [
-  { icon: 'layers', value: services.length, label: 'Service practices', text: 'AI, software, automation, cloud, data and transformation' },
+  { icon: 'layers', value: services.length, label: 'Service pillars', text: 'AI & automation, enterprise software, cloud & DevOps' },
   { icon: 'box', value: platformModules.length, label: 'Platform modules', text: 'One integrated Navirax Flow platform' },
   { icon: 'users', value: '∞', label: 'AI agents', text: 'Create as many as your business needs' },
   { icon: 'target', value: industries.length, suffix: '+', label: 'Industries in focus', text: 'From finance and insurance to startups' }

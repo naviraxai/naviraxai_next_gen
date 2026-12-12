@@ -5,6 +5,7 @@ import { PlatformVisual } from '@/components/visuals/PlatformVisual';
 import { platform } from '@/content/platform';
 import { siteConfig } from '@/config/site';
 import { CtaBand } from '@/components/layout/CtaBand';
+import { Integrated } from '@/components/sections/Integrated';
 import { Commitments } from "@/components/sections/Commitments";
 import { Highlights } from "@/components/sections/Highlights";
 import { HomeHero } from '@/components/sections/HomeHero';
@@ -23,18 +24,18 @@ export const metadata: Metadata = buildMetadata({ path: '/' });
 
 const capabilities = [
   'Agentic AI',
-  'LLM Integration',
   'Generative AI',
-  'Intelligent Document Processing',
-  'OCR & Data Extraction',
+  'AI Assistants & Chatbots',
+  'Document AI & OCR',
+  'RAG Knowledge Systems',
   'Workflow Automation',
   'Web & Mobile Apps',
-  'Enterprise Software',
+  'Portals, CRM & ERP',
+  'API Integrations',
+  'Legacy Modernization',
   'AWS Cloud',
-  'CI/CD',
-  'Data Engineering',
-  'Business Intelligence',
-  'Legacy Modernization'
+  'CI/CD & Docker',
+  'Monitoring & Support'
 ];
 
 export default function HomePage() {
@@ -87,7 +88,7 @@ export default function HomePage() {
       <Highlights />
 
       {/* Introduction */}
-      <section className="section" id="intro" aria-labelledby="intro-title">
+      <section className="section section-alt" id="intro" aria-labelledby="intro-title">
         <div className="container split">
           <SectionHeading
             id="intro-title"
@@ -115,14 +116,14 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="section section-alt" aria-labelledby="services-title">
+      <section className="section" aria-labelledby="services-title">
         <div className="container">
           <div className="section-top">
             <SectionHeading
               id="services-title"
-              eyebrow="What we intend to offer"
-              title="Six focused practices. One intelligent approach."
-              lead="Our planned service areas cover the full journey, from AI strategy and agents to software, automation, cloud and data."
+              eyebrow="What we do"
+              title="Three pillars. One technology partner."
+              lead="AI that makes operations intelligent, software that runs the business, and cloud that keeps it secure and scalable."
             />
             <Reveal delay={120}>
               <ButtonLink href="/services" variant="secondary" arrow>
@@ -133,6 +134,8 @@ export default function HomePage() {
           <ServiceGrid />
         </div>
       </section>
+
+      <Integrated alt />
 
       <Commitments />
 

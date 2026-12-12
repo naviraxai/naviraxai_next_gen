@@ -9,9 +9,11 @@ export interface Service {
   slug: string;
   icon: IconName;
   name: string;
+  tagline: string;
   short: string;
   description: string;
   capabilities: string[];
+  idealFor: string[];
   outcomes: string[];
 }
 

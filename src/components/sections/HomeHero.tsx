@@ -20,11 +20,11 @@ export function HomeHero() {
             Now launching · {siteConfig.tagline}
           </p>
           <h1 id="hero-title" className="anim-in" style={{ animationDelay: '80ms' }}>
-            Transforming Businesses with <span className="text-gradient">AI</span> and Intelligent Technology.
+            Engineering <span className="text-gradient">Intelligent</span> Business Transformation.
           </h1>
           <p className="lead anim-in" style={{ animationDelay: '160ms' }}>
-            We design intelligent software, build AI-powered solutions, and automate business processes to help
-            organizations work smarter, innovate faster, and grow confidently.
+            We help businesses modernize operations through AI-powered solutions, enterprise software engineering and
+            scalable cloud technologies, from first idea to long-term support.
           </p>
           <div className="hero-actions anim-in" style={{ animationDelay: '240ms' }}>
             <ButtonLink href="/services" size="lg" arrow>
@@ -35,8 +35,8 @@ export function HomeHero() {
             </ButtonLink>
           </div>
           <p className="hero-rotator anim-in" style={{ animationDelay: '320ms' }}>
-            Engineering{' '}
-            <RotatingWords words={['AI agents', 'enterprise software', 'intelligent automation', 'cloud platforms', 'data products']} />
+            We build{' '}
+            <RotatingWords words={['AI agents', 'intelligent automation', 'enterprise software', 'cloud platforms', 'digital transformation']} />
           </p>
         </div>
         <HeroVisual />

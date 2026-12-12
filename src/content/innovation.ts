@@ -34,8 +34,8 @@ export const principles = [
 ] as const;
 
 export const processSteps = [
-  { title: 'Discover', text: 'Understand your goals, processes, data and constraints.' },
-  { title: 'Design', text: 'Shape the solution, architecture and success metrics together.' },
-  { title: 'Build', text: 'Engineer in short iterations with regular, working demos.' },
-  { title: 'Scale', text: 'Deploy, monitor, improve and extend with confidence.' }
+  { title: 'Consulting', text: 'Understand your goals, processes, data and constraints, and agree a clear plan.' },
+  { title: 'Development', text: 'Design and engineer the solution in short iterations, with regular working demos.' },
+  { title: 'Deployment', text: 'Release securely to the cloud with automated pipelines and monitoring.' },
+  { title: 'Support', text: 'Maintain, improve and scale the solution for as long as you need us.' }
 ];

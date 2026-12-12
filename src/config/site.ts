@@ -18,12 +18,13 @@ export const siteConfig = {
     'agentic AI',
     'AI agents',
     'LLM integration',
-    'custom software development',
-    'business process automation',
+    'AI and intelligent automation',
     'intelligent document processing',
-    'cloud and DevOps',
-    'data analytics',
-    'digital transformation'
+    'RAG knowledge systems',
+    'enterprise software development',
+    'digital transformation',
+    'cloud DevOps and managed technology',
+    'AWS cloud'
   ],
 
   contact: {

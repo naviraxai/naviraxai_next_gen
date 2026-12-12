@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { PageHero } from '@/components/layout/PageHero';
+import { Integrated } from '@/components/sections/Integrated';
+import { TechStack } from '@/components/sections/TechStack';
 import { Commitments } from '@/components/sections/Commitments';
 import { PlatformCallout } from '@/components/sections/PlatformCallout';
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
@@ -15,7 +17,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Services',
   description:
-    'Explore the service areas Navirax AI intends to offer: AI and agentic AI, custom software, business process automation, cloud and DevOps, data and analytics, and digital transformation.',
+    'Navirax AI services: AI & intelligent automation, enterprise software & digital transformation, and cloud, DevOps & managed technology.',
   path: '/services'
 });
 
@@ -26,10 +28,10 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Intelligent solutions across <span className="text-gradient">six business verticals</span>.
+            Three pillars of <span className="text-gradient">intelligent business technology</span>.
           </>
         }
-        lead="These are the service areas Navirax AI intends to offer as we launch. Each can be engaged on its own or combined into a complete transformation programme."
+        lead="AI & intelligent automation, enterprise software and cloud technology. Engage one pillar on its own, or combine all three into a single solution delivered by one accountable team."
       >
         <nav className="jump-nav" aria-label="Service areas">
           {services.map((s) => (
@@ -52,14 +54,21 @@ export default function ServicesPage() {
                     <Icon name={s.icon} size={28} />
                   </span>
                 </div>
+                <p className="service-tagline">{s.tagline}</p>
                 <h2 id={`${s.slug}-t`}>{s.name}</h2>
                 <p>{s.description}</p>
+                <h3 className="mini-title">Ideal for</h3>
+                <ul className="tag-list ideal-list">
+                  {s.idealFor.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
                 <ButtonLink href={`/contact?service=${s.slug}`} variant="ghost" arrow>
                   Discuss this service
                 </ButtonLink>
               </div>
               <div className="service-body">
-                <h3 className="mini-title">Capabilities</h3>
+                <h3 className="mini-title">What we deliver</h3>
                 <ul className="check-list">
                   {s.capabilities.map((c) => (
                     <li key={c}>
@@ -68,7 +77,7 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <h3 className="mini-title">Intended outcomes</h3>
+                <h3 className="mini-title">What you get</h3>
                 <ul className="tag-list">
                   {s.outcomes.map((o) => (
                     <li key={o}>{o}</li>
@@ -79,6 +88,10 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+
+      <Integrated alt />
+
+      <TechStack />
 
       <PlatformCallout alt />
 
