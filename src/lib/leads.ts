@@ -59,23 +59,50 @@ export async function submitLead(p: ContactPayload) {
 
   const { getFirestore, collection, addDoc, serverTimestamp } = await import('firebase/firestore');
   const db = getFirestore(app);
-  // Firestore waits indefinitely while offline; fail visibly instead of hanging on "Sending…".
-  const timeout = new Promise<never>((_, reject) =>
-    setTimeout(() => reject(new LeadError('The connection timed out. Please check your network and try again.')), 15000)
-  );
-  await Promise.race([timeout, addDoc(collection(db, 'leads'), {
-    name: p.name,
-    email: p.email,
-    company: p.company,
-    phone: p.phone,
-    service: p.service,
-    serviceLabel: serviceOptions.find((o) => o.value === p.service)?.label ?? p.service,
-    message: p.message,
-    consent: true,
-    status: 'new',
-    source: 'website-contact-form',
-    ...attribution(),
-    userAgent: navigator.userAgent.slice(0, 300),
-    createdAt: serverTimestamp()
-  })]);
+  const label = serviceOptions.find((o) => o.value === p.service)?.label ?? p.service;
+
+  const write = (service: string, message: string) => {
+    // Firestore waits indefinitely while offline; fail visibly instead of hanging on "Sending…".
+    const timeout = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new LeadError('The connection timed out. Please check your network and try again.')), 15000)
+    );
+    return Promise.race([
+      timeout,
+      addDoc(collection(db, 'leads'), {
+        name: p.name,
+        email: p.email,
+        company: p.company,
+        phone: p.phone,
+        service,
+        serviceLabel: label.slice(0, 120),
+        message,
+        consent: true,
+        status: 'new',
+        source: 'website-contact-form',
+        ...attribution(),
+        userAgent: navigator.userAgent.slice(0, 300),
+        createdAt: serverTimestamp()
+      })
+    ]);
+  };
+
+  try {
+    await write(p.service, p.message);
+  } catch (err) {
+    const code = (err as { code?: string })?.code;
+    if (code === 'permission-denied' && p.service !== 'other') {
+      // Older security rules may not list a newer service value (e.g. a new product).
+      // Never lose the lead: retry as "other" with the original choice preserved in the message.
+      await write('other', `[${label}] ${p.message}`.slice(0, 4000));
+      return;
+    }
+    if (err instanceof LeadError) throw err;
+    if (code === 'permission-denied' || code === 'invalid-argument') {
+      throw new LeadError('Some details could not be accepted. Please review the form and try again.');
+    }
+    if (code === 'unavailable' || code === 'deadline-exceeded') {
+      throw new LeadError('We could not reach our server. Please check your connection and try again.');
+    }
+    throw new LeadError('Something went wrong while sending your message. Please try again in a moment.');
+  }
 }
