@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Design tokens – Navirax AI
+   ========================================================================== */
+:root {
+  /* Colour */
+  --c-bg: #050a18;
+  --c-bg-2: #071029;
+  --c-bg-3: #0a1633;
+  --c-surface: rgba(18, 32, 68, 0.38);
+  --c-surface-2: rgba(24, 44, 92, 0.5);
+  --c-border: rgba(130, 170, 255, 0.12);
+  --c-border-strong: rgba(130, 170, 255, 0.26);
+  --c-text: #e9efff;
+  --c-text-2: #b7c3e0;
+  --c-muted: #8291b3;
+  --c-blue: #2f7bff;
+  --c-blue-2: #1d5ff0;
+  --c-cyan: #22d3ee;
+  --c-indigo: #3b5bfd;
+  --c-success: #34d399;
+  --c-danger: #fb7185;
+  --c-warn: #fbbf24;
+
+  --grad-brand: linear-gradient(120deg, #22d3ee 0%, #2f7bff 55%, #3b5bfd 100%);
+  --glow-blue: 0 0 0 1px rgba(47, 123, 255, 0.4), 0 10px 40px -10px rgba(47, 123, 255, 0.65);
+
+  /* Typography */
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.15rem, 1rem + 0.5vw, 1.3rem);
+  --fs-h3: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  --fs-h2: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+  --fs-h1: clamp(2.4rem, 1.4rem + 4vw, 4.6rem);
+
+  /* Spacing & shape */
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --header-h: 76px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.35s;
+}

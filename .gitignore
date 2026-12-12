@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+dist
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.vercel
+.firebase
+firebase-debug.log
+# original full-size upload; the web-optimized copy is public/img/founder-abhishek-raj.jpg
+public/img/IMG_9993.PNG
+logo.zip
